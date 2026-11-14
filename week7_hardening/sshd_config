@@ -1,0 +1,57 @@
+# ==============================================================================
+# OpenSSH Server Hardened Configuration Snippet (/etc/ssh/sshd_config.d/99-hardened.conf)
+# Zero-Knowledge Password Manager (zkpm) - Week 7 Hardening
+# ==============================================================================
+
+# 1. Authentication Security
+# Disable plain password authentication (forces public key authentication only)
+PasswordAuthentication no
+
+# Disable interactive PAM keyboard-interactive authentication
+KbdInteractiveAuthentication no
+
+# Disable root login over SSH (mitigates direct administrative brute-forcing)
+PermitRootLogin prohibit-password
+
+# Enable Public Key Authentication
+PubkeyAuthentication yes
+
+# Restrict public key algorithm to Ed25519 exclusively
+PubkeyAcceptedAlgorithms ssh-ed25519
+
+# Strict brute-force threshold: Maximum authentication attempts before drop
+MaxAuthTries 3
+
+# Reject accounts with empty passwords
+PermitEmptyPasswords no
+
+# 2. Cryptographic Algorithm Hardening
+# Enforce Ed25519 host key only
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKeyAlgorithms ssh-ed25519
+
+# Modern Elliptic-Curve Key Exchange Algorithms (Curve25519)
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+
+# Strong Authenticated Encryption with Associated Data (AEAD) Ciphers
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
+
+# Encrypt-then-MAC (EtM) integrity algorithms (used when non-AEAD ciphers negotiate)
+MACs hmac-sha2-512-etm@openssh.com
+
+# 3. Connection & Session Hardening
+# Disable graphical X11 forwarding
+X11Forwarding no
+
+# Restrict maximum concurrent unauthenticated connections
+MaxStartups 10:30:100
+
+# Restrict concurrent multiplexed shell sessions per network connection
+MaxSessions 2
+
+# Limit authentication window to 30 seconds to prevent resource exhaustion
+LoginGraceTime 30
+
+# Keep-alive intervals and dead client termination
+ClientAliveInterval 300
+ClientAliveCountMax 2
