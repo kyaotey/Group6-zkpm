@@ -1,0 +1,3 @@
+[bandit]
+skips: B101,B404,B603
+exclude: .pytest_cache
