@@ -1,0 +1,9 @@
+{
+  "directory": "C:/Users/Keith/Desktop/Group 6 BSE B/Group 6 BSE B/week6_integrity/demo_vault",
+  "files": {
+    "account1.txt": "ff5719e5d8a2ff0efebe3a06ceaa784b88c2e7350540bfc68fb519985d79a1a5",
+    "account2.txt": "3b7d55bc1523be41222a9bf9beec5b45ae67ca69d425f94ab30f8763922d5f7a"
+  },
+  "format": "zkpm-integrity-manifest-v1",
+  "total_files": 2
+}
