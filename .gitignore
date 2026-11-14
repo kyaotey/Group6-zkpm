@@ -6,4 +6,7 @@ dist
 *.log
 build_log.txt
 test_output.txt
+__pycache__/
+.pytest_cache/
+*.pyc
 
