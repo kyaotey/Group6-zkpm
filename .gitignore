@@ -1,6 +1,7 @@
 node_modules
 dist
 .env
+.env.*
 *.exe
 *.pdb
 *.log
@@ -9,4 +10,19 @@ test_output.txt
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# Cryptographic private keys and symmetric secrets (never commit)
+*.key
+private_key.pem
+*_private.pem
+*_privkey.pem
+*priv*.pem
+symmetric_key.hex
+hmac_key.hex
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.local_key_backup/
+
 
